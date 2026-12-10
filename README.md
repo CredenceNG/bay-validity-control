@@ -7,6 +7,8 @@ This repository does two things.
 
 It is a prototype for a PhD proposal on learned validation of telemetry and switch states. The data is synthetic and the model is small. The aim is to show the idea working end to end, not to claim a field result.
 
+**New to substations or graph neural networks?** Start with the [plain-language explainer](EXPLAINER.md).
+
 ## The 1995 method
 
 > V. A. Anishchenko and Itopa Malik Sule, "Combined validity control of switching apparatus position signalling and analog variable measurements" (Комбинированный контроль достоверности сигнализации положения коммутационной аппаратуры и измерений аналоговых переменных), *Energetika (Proceedings of CIS Higher Education Institutions and Power Engineering Associations)*, 1995, No. 3–4, pp. 52–56.
