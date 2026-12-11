@@ -10,6 +10,23 @@ Signals can be wrong. An auxiliary contact sticks and a closed breaker reports "
 
 The question is how to tell, from the signals alone, which of them to trust.
 
+## What "bay" means here
+
+A substation is built from repeated units called bays. A bay is the group of equipment that connects one circuit to the substation's busbars, the common conductors every circuit draws from. That circuit might be an outgoing line, a transformer or a bus coupler. A substation has many bays side by side, all hanging off the same busbars.
+
+The bay in the 1995 paper (its Fig. 1) connects an outgoing line to a double busbar. It contains:
+
+- **circuit breaker Q1**, which switches the load current on and off and interrupts faults;
+- **bus disconnectors QS2 and QS3**, which choose whether the line is fed from busbar 1 or busbar 2;
+- **line disconnector QS1**, which isolates the line side for maintenance;
+- **current transformers feeding ammeters PAa, PAb and PAc**, one on each of the three phases.
+
+![Side elevation of an outdoor line bay: busbar gantry with busbars 1 and 2, bus disconnectors QS2 (open) and QS3 (closed), circuit breaker Q1, current transformer, line disconnector QS1 and line gantry, with signal wiring to a marshalling kiosk](figures/bay_elevation.svg)
+
+*An illustration of how this bay might look outdoors, drawn for this repository. The paper gives only the single-line diagram, not the layout or voltage. One of the three phases is shown, and the drawing is not to scale. The blue dashed lines are the signal wiring that the validity check depends on: the breaker and disconnector position contacts, and the current-transformer circuits that feed the ammeters.*
+
+The paper's Russian term is *ячейка распределительного устройства*, literally a "cell" of the switchgear. "Bay" is the usual English word, used in IEC 61850 and in substation engineering generally. Other names for the same thing include "feeder", "line position" and, for indoor metal-clad switchgear, "cubicle". This bay is a line bay, because its circuit is an outgoing line. Extending the work to "several bays" means several such units sharing the same double busbar.
+
 ## The 1995 answer: check the signals against the physics
 
 The key idea in Anishchenko and Sule (1995) is that the signals are not independent. They have to agree with one another, because they describe one electrical circuit.

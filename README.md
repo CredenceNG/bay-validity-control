@@ -109,7 +109,8 @@ src/bayvalidity/bay.py          topology, consistency rule, Table 1 as transcrib
 src/bayvalidity/truth_table.py  the 1995 algorithm (Fig. 2 of the paper)
 src/bayvalidity/simulate.py     synthetic continuous readings with injected faults
 src/bayvalidity/gnn.py          the message-passing GNN
-scripts/                        reproduction, training, figure
+scripts/                        reproduction, training, figures (draw_bay.py draws the bay)
+figures/bay_elevation.svg       illustrative drawing of the bay, used in the explainer
 tests/                          checks against the paper
 results/                        generated outputs and trained weights
 ```
