@@ -21,9 +21,11 @@ The bay in the 1995 paper (its Fig. 1) connects an outgoing line to a double bus
 - **line disconnector QS1**, which isolates the line side for maintenance;
 - **current transformers feeding ammeters PAa, PAb and PAc**, one on each of the three phases.
 
-![Side elevation of an outdoor line bay: busbar gantry with busbars 1 and 2, bus disconnectors QS2 (open) and QS3 (closed), circuit breaker Q1, current transformer, line disconnector QS1 and line gantry, with signal wiring to a marshalling kiosk](figures/bay_elevation.svg)
+![3D model of the line bay in service: busbar gantry with busbars 1 and 2, bus disconnectors QS2 (open) and QS3 (closed), circuit breaker Q1, current transformers, line disconnector QS1, line gantry, and a panel with the ammeters and position lamps](figures/bay_3d.png)
 
-*An illustration of how this bay might look outdoors, drawn for this repository. The paper gives only the single-line diagram, not the layout or voltage. One of the three phases is shown, and the drawing is not to scale. The blue dashed lines are the signal wiring that the validity check depends on: the breaker and disconnector position contacts, and the current-transformer circuits that feed the ammeters.*
+*The bay in service, drawn as a 3D model for this repository. Red shows load current flowing from busbar 2 out to the line on all three phases. The blue dashed lines are the signal wiring the validity check depends on. The paper gives only the single-line diagram, so the outdoor layout shown here is illustrative.*
+
+**[Open the interactive version](https://credenceng.github.io/bay-validity-control/)** to watch the bay go through a full switching sequence, and to inject signal faults and see the 1995 check catch them. Press both fault buttons while the bay is in service and the check reports the tie from the paper's worked example.
 
 The paper's Russian term is *ячейка распределительного устройства*, literally a "cell" of the switchgear. "Bay" is the usual English word, used in IEC 61850 and in substation engineering generally. Other names for the same thing include "feeder", "line position" and, for indoor metal-clad switchgear, "cubicle". This bay is a line bay, because its circuit is an outgoing line. Extending the work to "several bays" means several such units sharing the same double busbar.
 

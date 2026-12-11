@@ -7,7 +7,7 @@ This repository does two things.
 
 It is a prototype for a PhD proposal on learned validation of telemetry and switch states. The data is synthetic and the model is small. The aim is to show the idea working end to end, not to claim a field result.
 
-**New to substations or graph neural networks?** Start with the [plain-language explainer](EXPLAINER.md).
+**New to substations or graph neural networks?** Start with the [plain-language explainer](EXPLAINER.md), or [open the interactive 3D model of the bay](https://credenceng.github.io/bay-validity-control/).
 
 ## The 1995 method
 
@@ -109,8 +109,9 @@ src/bayvalidity/bay.py          topology, consistency rule, Table 1 as transcrib
 src/bayvalidity/truth_table.py  the 1995 algorithm (Fig. 2 of the paper)
 src/bayvalidity/simulate.py     synthetic continuous readings with injected faults
 src/bayvalidity/gnn.py          the message-passing GNN
-scripts/                        reproduction, training, figures (draw_bay.py draws the bay)
-figures/bay_elevation.svg       illustrative drawing of the bay, used in the explainer
+scripts/                        reproduction, training, figure
+figures/bay_3d.png              still of the 3D model of the bay, used in the explainer
+docs/index.html                 interactive 3D model of the bay (served by GitHub Pages)
 tests/                          checks against the paper
 results/                        generated outputs and trained weights
 ```
