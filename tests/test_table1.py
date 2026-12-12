@@ -50,3 +50,23 @@ def test_equal_priors_leave_a_tie():
 
 def test_open_circuit_blocks_the_algorithm():
     assert tt.run(EXAMPLE, open_circuit=True).blocked
+
+
+# --- classical baseline: normalised Lagrange multipliers -------------------------
+
+from bayvalidity import lagrange  # noqa: E402
+
+
+def test_lagrange_clean_snapshot_has_no_suspects():
+    assert lagrange.run((400.0, 404.0, 398.0), (1, 1, 0, 1)).suspects == []
+    assert lagrange.run((1.0, 2.0, 1.5), (0, 1, 0, 1)).suspects == []
+
+
+def test_lagrange_finds_dead_meter_on_loaded_line():
+    assert lagrange.run((400.0, 404.0, 1.0), (1, 1, 0, 1)).suspects == ["Ac"]
+
+
+def test_lagrange_q1_and_qs1_are_a_critical_pair():
+    # line carries load but both Q1 and QS1 say open: their multipliers are equal
+    res = lagrange.run((400.0, 404.0, 398.0), (0, 0, 0, 1))
+    assert res.tied_steps >= 1

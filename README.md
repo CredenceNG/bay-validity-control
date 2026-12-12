@@ -77,7 +77,29 @@ Full table: [`results/gnn_results.md`](results/gnn_results.md).
 | 17, 26, 1.1: small, unequal readings | 0 % / 100 %: PAa and PAb are wrong |
 | 36, 37, 1.2: inside the simulated pickup range | 2 % / 98 % |
 
-### Limitations
+## The classical baseline: normalised Lagrange multipliers
+
+The established way to catch breaker status errors is topology-error identification inside state estimation: each signalled status becomes a constraint, and a status is blamed when its normalised Lagrange multiplier is the largest test value above 3.0 (Clements and Simões-Costa, 1998; tested at substation level by Zhu and Abur, PSERC report 05-57, 2005). [`src/bayvalidity/lagrange.py`](src/bayvalidity/lagrange.py) cuts that method down to this bay and runs it on the same continuous currents the GNN sees.
+
+| Subset | n | 1995 truth table | Normalised Lagrange multipliers | GNN + consistent decoding |
+| --- | --- | --- | --- | --- |
+| All | 20,000 | 0.533 | 0.525 | 0.554 |
+| 1 fault | 8,022 | 0.484 | 0.483 | 0.478 |
+| 2 faults | 5,940 | 0.125 | 0.106 | 0.203 |
+| Switch signalled closed but really open (1 fault) | 2,280 | 0.000 | 0.000 | 0.000 |
+| Truth table tied | 978 | 0.441 | 0.421 | 0.717 |
+| Worked-example bit pattern | 34 | 0.500 | 0.382 | 0.941 |
+
+What this shows:
+
+- **On single faults the three methods are level.** Continuous readings alone do not help the classical test; it scores the same as the 1995 table.
+- **Some errors are invisible to every method.** A switch signalled closed that is really open leaves the line dead, which an unloaded line also does. No method scores above zero there. Only extra measurements, such as the voltmeters the paper proposes, can change that.
+- **The bay is too sparse for the classical test.** With no voltage measurements, a closed switch gives the estimator no constraint, and Q1 and QS1 give the same one. They form a "critical pair" in Zhu and Abur's sense: detectable, never separable.
+- **The classical test breaks the worked-example tie through its error model.** With each meter's error set to 2 A plus 3 % of its reading, a meter reading near zero outvotes two meters reading 400 A, and the test blames PAa and PAb. With a constant 2 A it blames Q1 and PAc instead, but false alarms on healthy readings rise from 0.6 % to 9 %. The answer comes from an assumption. The GNN learns the trade-off from data, with the caveat on the simulator below.
+
+Full results and the sensitivity check: [`results/comparison.md`](results/comparison.md).
+
+## Limitations
 
 - **The decision boundary comes from the simulator.** The GNN switches from set 6 to set 2 at about 50 A, which is exactly where the simulated pickup range ends. It has learned what the simulator encodes. The result shows that magnitudes carry the missing information. It does not show where the boundary lies in a real substation, which needs real or physically modelled interference and failure data.
 - **The priors are artificial.** All seven variables fail at the same rate here, so stratification has nothing to work with. Real operating statistics would favour one side, as the paper notes.
@@ -94,10 +116,11 @@ Full table: [`results/gnn_results.md`](results/gnn_results.md).
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                      # Table 1 and the worked example
+python -m pytest -q                      # Table 1, the worked example, the baseline
 python scripts/reproduce_table1.py       # writes results/table1.md
 python scripts/train_gnn.py              # trains (2-3 min on CPU), writes results/
 python scripts/plot_sweep.py             # writes results/worked_example_sweep.png
+python scripts/compare_baselines.py      # truth table vs Lagrange vs GNN, writes results/comparison.md
 ```
 
 Seeds are fixed. Results may differ slightly across PyTorch versions and hardware.
@@ -109,6 +132,7 @@ src/bayvalidity/bay.py          topology, consistency rule, Table 1 as transcrib
 src/bayvalidity/truth_table.py  the 1995 algorithm (Fig. 2 of the paper)
 src/bayvalidity/simulate.py     synthetic continuous readings with injected faults
 src/bayvalidity/gnn.py          the message-passing GNN
+src/bayvalidity/lagrange.py     classical baseline: normalised Lagrange multipliers
 scripts/                        reproduction, training, figure
 figures/bay_3d.png              still of the 3D model of the bay, used in the explainer
 docs/index.html                 interactive 3D model of the bay (served by GitHub Pages)

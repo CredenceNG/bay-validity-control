@@ -1,0 +1,165 @@
+{
+  "metrics": {
+    "all": {
+      "n": 20000,
+      "truth_table": 0.5331,
+      "lagrange": 0.5251,
+      "gnn_decoded": 0.5537
+    },
+    "0 faults": {
+      "n": 6038,
+      "truth_table": 1.0,
+      "lagrange": 0.9938721430937396,
+      "gnn_decoded": 1.0
+    },
+    "1 fault": {
+      "n": 8022,
+      "truth_table": 0.4837945649463974,
+      "lagrange": 0.48292196459735726,
+      "gnn_decoded": 0.4776863625031164
+    },
+    "2 faults": {
+      "n": 5940,
+      "truth_table": 0.12508417508417508,
+      "lagrange": 0.10555555555555556,
+      "gnn_decoded": 0.2026936026936027
+    },
+    "1 fault, meter": {
+      "n": 3460,
+      "truth_table": 1.0,
+      "lagrange": 0.9979768786127168,
+      "gnn_decoded": 1.0
+    },
+    "1 fault, switch signalled open but closed": {
+      "n": 2282,
+      "truth_table": 0.18448729184925505,
+      "lagrange": 0.18448729184925505,
+      "gnn_decoded": 0.16301489921121823
+    },
+    "1 fault, switch signalled closed but open": {
+      "n": 2280,
+      "truth_table": 0.0,
+      "lagrange": 0.0,
+      "gnn_decoded": 0.0
+    },
+    "truth table tied": {
+      "n": 978,
+      "truth_table": 0.44069529652351735,
+      "lagrange": 0.4212678936605317,
+      "gnn_decoded": 0.7167689161554193
+    },
+    "worked-example bit pattern": {
+      "n": 34,
+      "truth_table": 0.5,
+      "lagrange": 0.38235294117647056,
+      "gnn_decoded": 0.9411764705882353
+    }
+  },
+  "lagrange_tie_share": 0.01745,
+  "lagrange_constant_sigma": {
+    "all": 0.47445,
+    "0 faults": 0.9079165286518714,
+    "worked-example bit pattern": 0.4411764705882353
+  },
+  "worked_example": [
+    {
+      "case": "A: phases a and b carry a balanced load",
+      "readings_A": [
+        412.0,
+        405.0,
+        1.3
+      ],
+      "suspects": [
+        "Aa",
+        "Ab"
+      ],
+      "steps": [
+        [
+          "Aa",
+          28.69
+        ],
+        [
+          "Ab",
+          28.62
+        ]
+      ],
+      "tied_steps": 0,
+      "steps_constant_sigma": [
+        [
+          "Q1",
+          236.22
+        ],
+        [
+          "Ac",
+          166.24
+        ]
+      ]
+    },
+    {
+      "case": "B: phases a and b read small, unequal values",
+      "readings_A": [
+        17.0,
+        26.0,
+        1.1
+      ],
+      "suspects": [
+        "Ab",
+        "Aa"
+      ],
+      "steps": [
+        [
+          "Ab",
+          9.35
+        ],
+        [
+          "Aa",
+          6.77
+        ]
+      ],
+      "tied_steps": 0,
+      "steps_constant_sigma": [
+        [
+          "Ab",
+          13.0
+        ],
+        [
+          "Aa",
+          8.5
+        ]
+      ]
+    },
+    {
+      "case": "C: balanced but low, near the pickup range",
+      "readings_A": [
+        36.0,
+        37.0,
+        1.2
+      ],
+      "suspects": [
+        "Ab",
+        "Aa"
+      ],
+      "steps": [
+        [
+          "Ab",
+          11.9
+        ],
+        [
+          "Aa",
+          11.69
+        ]
+      ],
+      "tied_steps": 0,
+      "steps_constant_sigma": [
+        [
+          "Q1",
+          21.42
+        ],
+        [
+          "Ac",
+          14.41
+        ]
+      ]
+    }
+  ]
+}
